@@ -1,5 +1,7 @@
 
-# AI Personal Business Agent v2.0
+# AI Personal Business Agent v2.1
+
+AI SaaS MVP with Tailwind UI.
 
 ## Install
 npm install
@@ -7,6 +9,5 @@ npm install
 ## Run
 npm run dev
 
-Open http://localhost:3000
-
-Enter a niche, generate leads, download CSV.
+## Deploy
+Upload to GitHub and deploy on Vercel.

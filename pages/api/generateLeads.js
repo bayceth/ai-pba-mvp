@@ -1,27 +1,34 @@
 
-import { openai } from "../../utils/openaiClient";
+import OpenAI from "openai"
 
-export default async function handler(req, res) {
-  const { niche } = req.body;
+const openai = new OpenAI({
+apiKey:process.env.OPENAI_API_KEY
+})
 
-  const prompt = `
-You are an AI business agent.
-Generate 50 potential clients for niche: ${niche}.
-Provide JSON array with: company, email, message.
-`;
+export default async function handler(req,res){
 
-  const response = await openai.chat.completions.create({
-    model: "gpt-4o-mini",
-    messages: [{ role: "user", content: prompt }],
-    temperature: 0.7,
-  });
+const { niche } = req.body
 
-  try {
-    const data = JSON.parse(response.choices[0].message.content);
-    res.status(200).json(data);
-  } catch {
-    res.status(200).json([
-      { company: "ExampleCo", email: "contact@example.com", message: "Hi, try our AI agent!" }
-    ]);
-  }
+const prompt = `Generate 20 companies in niche: ${niche}.
+Return JSON array with company,email,message.`
+
+const completion = await openai.chat.completions.create({
+model:"gpt-4o-mini",
+messages:[{role:"user",content:prompt}]
+})
+
+try{
+
+const data = JSON.parse(completion.choices[0].message.content)
+
+res.status(200).json(data)
+
+}catch{
+
+res.status(200).json([
+{company:"ExampleCo",email:"hello@example.com",message:"Hello from AI agent"}
+])
+
+}
+
 }

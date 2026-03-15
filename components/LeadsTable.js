@@ -1,50 +1,63 @@
-import { saveAs } from "file-saver";
 
-export default function LeadsTable({ leads }) {
-  const downloadCSV = () => {
-    const csvContent = [
-      ["Company", "Email", "Message"],
-      ...leads.map((l) => [l.company, l.email, l.message]),
-    ]
-      .map((e) => e.join(","))
-      .join("\n");
+import { saveAs } from "file-saver"
 
-    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-    saveAs(blob, "leads.csv");
-  };
+export default function LeadsTable({leads}){
 
-  return (
-    <div className="bg-white shadow-md rounded-xl p-6">
-      <div className="flex justify-between items-center mb-4">
-        <h3 className="text-xl font-semibold">Leads ({leads.length})</h3>
-        <button
-          onClick={downloadCSV}
-          className="px-4 py-2 bg-yellow-400 rounded-lg font-semibold hover:bg-yellow-300 transition"
-        >
-          Download CSV
-        </button>
-      </div>
-      <table className="w-full border-collapse text-left">
-        <thead>
-          <tr className="bg-gray-100">
-            <th className="p-3 border-b">Company</th>
-            <th className="p-3 border-b">Email</th>
-            <th className="p-3 border-b">Message</th>
-          </tr>
-        </thead>
-        <tbody>
-          {leads.map((l, i) => (
-            <tr
-              key={i}
-              className={i % 2 === 0 ? "bg-gray-50" : "bg-white"}
-            >
-              <td className="p-3 border-b">{l.company}</td>
-              <td className="p-3 border-b">{l.email}</td>
-              <td className="p-3 border-b">{l.message}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
+function download(){
+
+const rows = [
+["Company","Email","Message"],
+...leads.map(l=>[l.company,l.email,l.message])
+]
+
+const csv = rows.map(r=>r.join(",")).join("\n")
+
+const blob = new Blob([csv],{type:"text/csv;charset=utf-8;"})
+
+saveAs(blob,"leads.csv")
+
+}
+
+return(
+
+<div className="bg-white p-6 rounded-xl shadow">
+
+<div className="flex justify-between mb-4">
+<h3 className="text-lg font-semibold">Leads ({leads.length})</h3>
+
+<button
+onClick={download}
+className="bg-yellow-400 px-4 py-2 rounded hover:bg-yellow-500"
+>
+Download CSV
+</button>
+</div>
+
+<table className="w-full text-sm">
+
+<thead className="text-left border-b">
+<tr>
+<th className="py-2">Company</th>
+<th>Email</th>
+<th>Message</th>
+</tr>
+</thead>
+
+<tbody>
+
+{leads.map((l,i)=>(
+<tr key={i} className="border-b hover:bg-gray-50">
+<td className="py-2">{l.company}</td>
+<td>{l.email}</td>
+<td>{l.message}</td>
+</tr>
+))}
+
+</tbody>
+
+</table>
+
+</div>
+
+)
 }
